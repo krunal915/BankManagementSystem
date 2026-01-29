@@ -1,0 +1,34 @@
+﻿@model List<BankManagementSystem.Models.Account>
+
+@{
+    ViewBag.Title = "Accounts";
+}
+
+<h2>Account List</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Account ID</th>
+        <th>Account Holder</th>
+        <th>Balance</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var acc in Model)
+    {
+        <tr>
+            <td>@acc.AccountId</td>
+            <td>@acc.AccountHolderName</td>
+            <td>@acc.Balance</td>
+            <td>
+                @Html.ActionLink("Delete", "Delete", new { id = acc.AccountId },
+                    new { onclick = "return confirm('Are you sure?');" })
+            </td>
+        </tr>
+
+       
+        
+
+    }
+
+</table>

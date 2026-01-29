@@ -1,0 +1,22 @@
+﻿@model BankManagementSystem.Models.Account
+
+<h2>Create Account</h2>
+
+@using (Html.BeginForm())
+{
+    <div>
+        <label>Account Holder Name</label><br />
+        @Html.TextBoxFor(m => m.AccountHolderName)
+    </div>
+
+    <br />
+
+    <div>
+        <label>Balance</label><br />
+        @Html.TextBoxFor(m => m.Balance)
+    </div>
+
+    <br />
+
+    <input type="submit" value="Create" />
+}
